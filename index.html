@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crate — Vinyl Digger</title>
+<meta name="description" content="A 1970s record crate: flip through sleeves, read liner notes, queue sides, and build a session playlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="room" aria-hidden="true"></div>
+
+<main class="crate-shell" aria-labelledby="crateTitle">
+  <header class="crate-head">
+    <div class="brand">
+      <p class="eyebrow">Crate No. 7 · Basement Archive</p>
+      <h1 id="crateTitle">Crate</h1>
+      <p class="tagline">Flip. Read. Queue. Spin.</p>
+    </div>
+    <div class="head-actions">
+      <button type="button" class="tool-btn" id="shuffleBtn" aria-label="Shuffle crate order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12a10 10 0 1 1 10-10 10 10 0 0 1-10 10zm18 0a10 10 0 1 1-10-10 10 10 0 0 1 10 10zm-6-5v2l4-3-4-3v2a4 4 0 1 0 0 8v2l-4-3 4-3v2a4 4 0 1 1 0-8z" fill="currentColor"/></svg>
+        <span>Shuffle</span>
+      </button>
+      <button type="button" class="tool-btn ghost" id="resetBtn" aria-label="Reset crate to factory order">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2.4 5.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M4 5v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Reset</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="crate-body">
+    <section class="flip-zone" aria-labelledby="flipLabel">
+      <div class="flip-inner" id="flipInner">
+        <div class="sleeve front" id="frontSleeve" aria-hidden="true">
+          <div class="sleeve-art" id="frontArt"></div>
+          <div class="sleeve-meta" id="frontMeta"></div>
+        </div>
+        <div class="sleeve back" id="backSleeve" aria-hidden="true">
+          <div class="sleeve-art" id="backArt"></div>
+          <div class="sleeve-meta" id="backMeta"></div>
+        </div>
+      </div>
+      <p class="sr-only" id="flipLabel">Current record sleeve</p>
+      <div class="flip-hint" id="flipHint">Click sleeve to flip · ← → to dig</div>
+    </section>
+
+    <aside class="queue-panel" aria-labelledby="queueLabel">
+      <div class="queue-head">
+        <h2 id="queueLabel">Session Queue</h2>
+        <button type="button" class="clear-queue" id="clearQueue" aria-label="Clear queue" hidden>Clear</button>
+      </div>
+      <ol class="queue-list" id="queueList"></ol>
+      <p class="queue-empty" id="queueEmpty">No sides queued. Flip a sleeve and queue a side.</p>
+      <div class="queue-summary" id="queueSummary" hidden>
+        <span id="queueCount">0</span> sides · <span id="queueTime">0:00</span> total
+      </div>
+      <button type="button" class="play-session" id="playSession" disabled>Play Session</button>
+    </aside>
+  </div>
+
+  <footer class="crate-foot">
+    <div class="crate-nav">
+      <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous record">←</button>
+      <span class="crate-index" id="crateIndex">1 / 12</span>
+      <button type="button" class="nav-btn" id="nextBtn" aria-label="Next record">→</button>
+    </div>
+    <p class="crate-note">Records live in this browser. No server, no tracking.</p>
+  </footer>
+</main>
+
+<footer class="room-foot">
+  <span>Crate · Basement Archive</span>
+  <span>Pressed in this browser</span>
+</footer>
+
+<p class="sr-only" id="live" aria-live="polite"></p>
+<script src="app.js"></script>
+</body>
+</html>
