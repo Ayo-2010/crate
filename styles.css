@@ -558,3 +558,22 @@ h1 {
   .queue-time { display: none; }
   .crate-foot { flex-direction: column; align-items: flex-start; }
 }
+
+@media print {
+  body * { visibility: hidden; }
+  .flip-inner, .flip-inner * { visibility: visible; }
+  .queue-panel, .queue-panel * { visibility: visible; }
+  .flip-inner, .queue-panel {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    padding: 20mm;
+    background: white;
+    box-shadow: none;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+  }
+  .flip-hint, .crate-nav, .crate-foot, .room-foot { display: none; }
+  .crate-shell { border: none; box-shadow: none; }
+}
