@@ -2,6 +2,14 @@
 
 A 1970s record crate: flip through sleeves, read liner notes, queue sides, and build a session playlist.
 
+## Screenshots
+
+### Homepage
+![Homepage](./assets/screenshots/homepage.png)
+
+### Mobile view
+![Mobile view](./assets/screenshots/mobile.png)
+
 ## Live Demo
 https://ayo-2010.github.io/crate/
 
